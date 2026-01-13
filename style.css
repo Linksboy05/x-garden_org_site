@@ -1,0 +1,249 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BRAND COLORS */
+:root {
+  --black: #0b0b0b;
+  --green: #18ff3b;
+  --gold: #f4d000;
+  --text: #e6e6e6;
+}
+
+/* GLOBAL */
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--black);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* NAVBAR */
+.navbar {
+  background: rgba(0, 0, 0, 0.9);
+  border-bottom: 1px solid var(--gold);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.logo {
+  height: 40px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  margin: 8px 12px;
+  font-weight: 600;
+  position: relative;
+  font-size: 0.95rem;
+}
+
+nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--green);
+  transition: 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* HERO */
+.hero {
+  min-height: 85vh;
+  padding: 60px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(24,255,59,0.15), transparent 60%);
+  text-align: center;
+}
+
+.hero-logo {
+  width: 170px;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 20px var(--green));
+}
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2rem, 6vw, 3rem);
+  color: var(--green);
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1rem;
+  opacity: 0.85;
+  max-width: 500px;
+  margin: auto;
+}
+
+/* BUTTONS */
+.hero-buttons {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+}
+
+.btn {
+  padding: 14px 26px;
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: 0.3s ease;
+  min-width: 180px;
+  text-align: center;
+}
+
+.primary {
+  background: var(--green);
+  color: #000;
+}
+
+.primary:hover {
+  box-shadow: 0 0 20px var(--green);
+}
+
+.secondary {
+  border: 2px solid var(--gold);
+  color: var(--gold);
+}
+
+.secondary:hover {
+  background: var(--gold);
+  color: #000;
+}
+
+/* SECTIONS */
+.section {
+  padding: 70px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section h2 {
+  font-family: 'Orbitron', sans-serif;
+  text-align: center;
+  margin-bottom: 40px;
+  color: var(--gold);
+  font-size: clamp(1.6rem, 5vw, 2rem);
+}
+
+/* TEAM TITLES */
+.team-title {
+  margin: 50px 0 25px;
+  text-align: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.3rem;
+  color: var(--green);
+  letter-spacing: 2px;
+}
+
+.team-title::after {
+  content: '';
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: var(--gold);
+  margin: 12px auto 0;
+}
+
+/* ROSTER GRID */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+/* PLAYER CARD */
+.player-card {
+  background: #111;
+  border: 1px solid var(--green);
+  padding: 35px 20px;
+  text-align: center;
+  transition: 0.3s ease;
+}
+
+.player-card:hover {
+  box-shadow: 0 0 25px rgba(24, 255, 59, 0.6);
+  transform: translateY(-6px);
+}
+
+.player-card img {
+  width: 110px;
+  height: 110px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 18px;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 15px rgba(24, 255, 59, 0.5);
+  transition: 0.3s ease;
+}
+
+.player-card:hover img {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(24, 255, 59, 0.85);
+}
+
+.player-card h4 {
+  color: var(--green);
+  margin-bottom: 6px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.05rem;
+}
+
+.player-card span {
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--gold);
+  text-align: center;
+  padding: 18px;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* MOBILE FINE-TUNING */
+@media (max-width: 480px) {
+  .logo {
+    height: 36px;
+  }
+
+  nav a {
+    font-size: 0.85rem;
+    margin: 6px 10px;
+  }
+
+  .player-card {
+    padding: 30px 15px;
+  }
+}
